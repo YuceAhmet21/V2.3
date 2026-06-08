@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coğrafya V1</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🌍</div>
+        <div>
+          <h1>COĞRAFYA</h1>
+          <p>Öğrenim Uygulaması • V1 Demo</p>
+        </div>
+      </div>
+
+      <div class="selectors">
+        <label>
+          Sınav Seçimi:
+          <select id="examSelect">
+            <option selected>KPSS Ön Lisans</option>
+            <option>KPSS Lisans</option>
+            <option>LGS</option>
+            <option>YKS</option>
+          </select>
+        </label>
+
+        <label>
+          Konu:
+          <select id="topicSelect">
+            <option selected>İklim</option>
+            <option>Yer Şekilleri</option>
+            <option>Tarım</option>
+            <option>Sanayi</option>
+            <option>Enerji</option>
+            <option>Nüfus</option>
+            <option>Ulaşım</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="premium" onclick="alert('Premium yakında aktif olacak.')">👑 Premium’a Geç</button>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar">
+        <button class="nav active" data-topic="İklim">🌧<span>İklim</span></button>
+        <button class="nav" data-topic="Yer Şekilleri">⛰<span>Yer Şekilleri</span></button>
+        <button class="nav" data-topic="Tarım">🌾<span>Tarım</span></button>
+        <button class="nav" data-topic="Sanayi">🏭<span>Sanayi</span></button>
+        <button class="nav" data-topic="Enerji">⚡<span>Enerji</span></button>
+        <button class="nav" data-topic="Nüfus">👥<span>Nüfus</span></button>
+        <button class="nav" data-topic="Ulaşım">🛣<span>Ulaşım</span></button>
+        <button class="nav" id="quizBtn">❓<span>Soru Çöz</span></button>
+      </aside>
+
+      <section class="mapArea">
+        <div class="turkeyMap">
+          <div class="sea blacksea">K A R A D E N İ Z</div>
+          <div class="sea aegean">E G E</div>
+          <div class="sea med">A K D E N İ Z</div>
+
+          <div id="map"></div>
+
+          <div class="mapControls">
+            <button id="zoomInBtn">+</button>
+            <button id="zoomOutBtn">−</button>
+            <button id="resetMapBtn">⌖</button>
+          </div>
+
+          <div class="mapBadge">
+            <strong>Türkiye İl Haritası</strong>
+            <span>81 il sınırı ve isimleri</span>
+          </div>
+
+          <div class="compass">
+            <div>N</div>
+            <div class="compassRose">✦</div>
+            <div>S</div>
+          </div>
+
+          <div class="hint">Bir ile dokunarak sağdaki bilgi kartını değiştir</div>
+        </div>
+
+        <div class="bottomCards">
+          <button>🌦 İklim Tipleri</button>
+          <button>🌡 Sıcaklık</button>
+          <button>🌧 Yağış</button>
+          <button>💨 Rüzgarlar</button>
+          <button>🌊 Denizellik - Karasallık</button>
+          <button>🏔 Bakı Etkisi</button>
+          <button>⛰ Yükselti Etkisi</button>
+        </div>
+      </section>
+
+      <aside class="infoPanel">
+        <button class="close" onclick="alert('V1 demoda panel sabit açık kalır.')">×</button>
+        <div class="photo" id="cardPhoto">🌧🌲⛰</div>
+        <h2 id="cardTitle">Karadeniz İklimi</h2>
+        <h3>Özellikleri</h3>
+        <ul id="features"></ul>
+        <h3>Görüldüğü Yerler</h3>
+        <p id="places"></p>
+
+        <div class="notes">
+          <strong>Notlarım</strong>
+          <textarea placeholder="Not almak için buraya yazın..."></textarea>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
